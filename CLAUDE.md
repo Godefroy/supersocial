@@ -6,14 +6,34 @@
 - Prefer positive formulations over negative ones. E.g. "rester indépendant" rather than "ne pas dépendre", "dès le premier sprint" rather than "pas à la fin".
 - Avoid label-colon patterns like "Objectif :", "Result:", "Avantage :". Integrate the information into the sentence.
 
-## General rules
+## General guidelines
 
 - Never read `.env`. You can read `.env.example`.
 - Don't co-author git commits with Claude.
 - Never commit or push without explicit user approval, even for small follow-up fixes. One approval covers one commit, not the whole session.
 - Commit on the current branch. When already on `main` and the user hasn't asked for a branch, commit directly on `main` (don't auto-create a branch).
-- Never use Claude's user/project memory. When asked to remember something, add a minimal instruction here in `CLAUDE.md` (or in the relevant skill under `.claude/skills/`).
-- When writing a rule (here, in a skill, in any doc): keep it minimal, actionable and non-redundant. Shortest phrasing that changes behaviour, no restating what another rule already says, no rationale unless the rule is unusable without it.
+
+## Writing a guideline
+
+A guideline is a sentence that steers the agent, in this file, a skill or a doc.
+
+Its form depends on what it carries:
+
+- An action tied to a situation opens on its trigger, followed by the imperative, so that it does not apply elsewhere ("When a pull request is already merged, open a new one").
+- A requirement on a result is a rule in the present tense ("A page title never repeats the site name").
+- A procedure step is in the imperative ("Run the linter").
+
+In every case:
+
+- A guideline is as short as possible and has only one possible reading.
+- Each sentence has its own line, so that a change rewrites only one line of the diff.
+- A reason that is not obvious is given in a few words, so that the guideline also covers unforeseen cases.
+- The incident behind a guideline never appears in it (date, name, commit), since the history lives in `git log`.
+
+To store it:
+
+- When asked to remember something, add a minimal guideline to the skill or doc that covers the subject, failing that to this file, never to Claude's memory.
+- A guideline exists in only one place, which the other files point to without rewording it.
 
 ## Règles LinkedIn
 
