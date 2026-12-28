@@ -18,14 +18,14 @@
     "commander": "^15.1.0",
     "dotenv": "^18.0.10",
     "gray-matter": "^4.0.3",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.0",
     "playwright-extra": "^4.3.6",
     "puppeteer-extra-plugin-stealth": "^2.11.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "tsx": "^4.23.15",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   },
   "engines": {
